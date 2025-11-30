@@ -1,0 +1,527 @@
+/* -------------------------
+   GLOBAL RESET + BODY
+-------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: #f4f7fb;
+  color: #111827;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Small fade-in for all pages */
+#root {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* -------------------------
+   NAVBAR
+-------------------------- */
+.navbar {
+  background: #003b75;
+  color: #ffffff;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffe88c, #f5c528);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #003b75;
+}
+
+.bank-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-links a,
+.nav-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #e5edff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.nav-links a:hover,
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-outline {
+  border: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ffd548, #ffb91f);
+  color: #111827;
+  box-shadow: 0 3px 8px rgba(148, 116, 15, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 14px rgba(148, 116, 15, 0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #e5edff;
+  color: #ffffff;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* -------------------------
+   HERO SECTION (HOME)
+-------------------------- */
+.hero {
+  max-width: 1150px;
+  margin: 24px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.hero-title {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #003b75;
+  margin-bottom: 8px;
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  color: #4b5563;
+  margin-bottom: 14px;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e3f0ff;
+  color: #003b75;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.hero-right {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px 16px 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+/* -------------------------
+   QUICK ACCESS CARD
+-------------------------- */
+.form-box h2 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.form-box {
+  width: 100%;
+}
+
+.tabs {
+  display: flex;
+  gap: 5px;
+  background: #f3f5fb;
+  padding: 4px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.tab.active {
+  background: #003b75;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  transform: translateY(-0.5px);
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cfd6e6;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+  border-color: #003b75;
+  box-shadow: 0 0 0 1px rgba(0, 59, 117, 0.2);
+}
+
+.form-box button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.mini-msg {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #4b5563;
+}
+
+/* -------------------------
+   REQUEST SUMMARY CARD
+-------------------------- */
+.request-card {
+  background: #f9fbff;
+  margin-top: 14px;
+  padding: 12px 12px 10px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.request-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+}
+
+.request-card h3 {
+  margin-bottom: 4px;
+  color: #003b75;
+}
+
+/* -------------------------
+   GENERIC SECTIONS (LOANS,
+   ACCOUNTS, DIGITAL)
+-------------------------- */
+.section {
+  max-width: 1150px;
+  margin: 0 auto 24px auto;
+  padding: 0 24px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  color: #003b75;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  font-size: 0.9rem;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.card h3 {
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: #f1f6ff;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+}
+
+/* -------------------------
+   ADMIN DASHBOARD TABLE
+-------------------------- */
+.table-wrapper {
+  max-width: 1150px;
+  margin: 0 auto 30px auto;
+  padding: 0 24px;
+}
+
+.table-title {
+  font-weight: 600;
+  color: #003b75;
+  margin-bottom: 8px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #003b75;
+  color: #ffffff;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+tr:nth-child(even) td {
+  background: #f9fbff;
+}
+
+tr:hover td {
+  background: #eef4ff;
+}
+
+/* Approve / Reject buttons in table */
+table button {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: #ffffff;
+  margin-right: 4px;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+table button:first-child {
+  background: #16a34a; /* Approve */
+}
+
+table button:last-child {
+  background: #ef4444; /* Reject */
+}
+
+table button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* -------------------------
+   LOGIN PAGE
+-------------------------- */
+.login-page {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: 340px;
+  background: #ffffff;
+  padding: 20px 20px 16px;
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+}
+
+.login-purpose {
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  color: #374151;
+}
+
+/* Tabs on login card */
+.auth-tabs {
+  display: flex;
+  gap: 6px;
+  background: #f3f5fb;
+  padding: 4px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.auth-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.auth-tab.active {
+  background: #003b75;
+  color: #ffffff;
+}
+
+.login-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+.login-card input {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cfd6e6;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.login-card input:focus {
+  border-color: #003b75;
+  box-shadow: 0 0 0 1px rgba(0, 59, 117, 0.25);
+}
+
+.auth-btn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* -------------------------
+   FOOTER
+-------------------------- */
+.footer {
+  background: #003b75;
+  color: #e5ebff;
+  text-align: center;
+  padding: 14px;
+  font-size: 0.8rem;
+  margin-top: 20px;
+}
+
+/* -------------------------
+   RESPONSIVE
+-------------------------- */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none; /* hide center menu on small screens */
+  }
+
+  .navbar {
+    padding: 10px 16px;
+  }
+
+  .section {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 0 16px;
+  }
+
+  .table-wrapper {
+    padding: 0 16px;
+  }
+}
